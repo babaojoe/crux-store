@@ -1,7 +1,7 @@
 // View functions for the Crux storefront. Each returns { title, html, after(root) }.
 import { $, $$, esc, money, D, cat, customer, stockOf, STATUS, OPEN_STATUSES, fmtDate, fmtLong, fmtShort, dateIn, relDay, getUser, signIn, signOut, getCart, cartAdd, cartSet, cartClear, cartLines, getPromo, setPromo, PROMOS, totals, allOrders, findOrder, placeOrder, heroOrderStatusLine, store } from "./lib.js";
 
-const art = (sku) => "assets/products/" + sku + ".svg";
+const art = (sku) => (D.products[sku] && D.products[sku].image) || "assets/products/" + sku + ".svg";
 const stars = (r) => "★".repeat(Math.round(r)) + "☆".repeat(5 - Math.round(r));
 // Setting the same hash again fires no hashchange, so ask the app to re-render instead.
 const go = (hash) => { if (location.hash === hash) document.dispatchEvent(new Event("route:refresh")); else location.hash = hash; };
@@ -33,7 +33,7 @@ export function home() {
     const first = D.catalog.products.find((p) => p.category === c.id);
     return `<a class="card cat-tile" href="#/shop?cat=${c.id}"><img src="${art(first.sku)}" alt=""><div class="body"><h3>${esc(c.name)}</h3><p class="muted small">${esc(c.blurb)}</p></div></a>`;
   }).join("");
-  const asks = ["Is the Vertex harness back in medium?", "How does the dry rope compare?", "Where is my order?", "Do my loyalty points expire?"];
+  const asks = ["Is the Momentum harness back in medium?", "How does the dry rope compare?", "Where is my order?", "Do my loyalty points expire?"];
   return {
     title: "Crux Outdoor Co.",
     html: `<section class="hero"><div class="wrap"><h1>Gear up for the next route</h1><p>Ropes, racks, shoes and harnesses from climbers who use them. Beta is on the line if you want a second opinion.</p>
@@ -59,7 +59,7 @@ function matchQuery(p, q) {
   return q.toLowerCase().split(/\s+/).filter(Boolean).map((t) => (t.length > 3 && t.endsWith("s") ? t.slice(0, -1) : t)).every((t) => hay.includes(t));
 }
 export function shop({ query }) {
-  const f = { cat: query.get("cat") || "", q: query.get("q") || "", disc: (query.get("disc") || "").split(",").filter(Boolean), max: Number(query.get("max") || 320), instock: query.get("instock") === "1", sort: query.get("sort") || "featured" };
+  const f = { cat: query.get("cat") || "", q: query.get("q") || "", disc: (query.get("disc") || "").split(",").filter(Boolean), max: Number(query.get("max") || 600), instock: query.get("instock") === "1", sort: query.get("sort") || "featured" };
   let list = D.catalog.products.filter((p) => (!f.cat || p.category === f.cat) && (!f.q || matchQuery(p, f.q)) && p.price <= f.max && (!f.disc.length || f.disc.some((d) => p.disciplines.includes(d))) && (!f.instock || stockOf(p).state !== "out"));
   const sorts = { featured: (a, b) => b.reviewCount - a.reviewCount, "price-asc": (a, b) => a.price - b.price, "price-desc": (a, b) => b.price - a.price, rating: (a, b) => b.rating - a.rating, name: (a, b) => a.name.localeCompare(b.name) };
   list.sort(sorts[f.sort] || sorts.featured);
@@ -73,7 +73,7 @@ export function shop({ query }) {
       <h3>Category</h3><label><input type="radio" name="cat" value="" ${f.cat ? "" : "checked"}> All gear</label>
       ${D.catalog.categories.map((c) => `<label><input type="radio" name="cat" value="${c.id}" ${f.cat === c.id ? "checked" : ""}> ${esc(c.name)}</label>`).join("")}
       <h3>Climbing style</h3>${discs.map((d) => `<label><input type="checkbox" name="disc" value="${d}" ${f.disc.includes(d) ? "checked" : ""}> ${d[0].toUpperCase() + d.slice(1)}</label>`).join("")}
-      <h3>Max price <span id="maxv">${money(f.max)}</span></h3><input type="range" name="max" min="20" max="320" step="10" value="${f.max}" aria-label="Maximum price">
+      <h3>Max price <span id="maxv">${money(f.max)}</span></h3><input type="range" name="max" min="20" max="600" step="10" value="${f.max}" aria-label="Maximum price">
       <h3>Availability</h3><label><input type="checkbox" name="instock" value="1" ${f.instock ? "checked" : ""}> Hide out of stock</label>
       <input type="hidden" name="q" value="${esc(f.q)}"><input type="hidden" name="sort" value="${esc(f.sort)}">
       <p style="margin:14px 0 0"><a href="#/shop">Clear filters</a></p></details></form>
@@ -85,7 +85,7 @@ export function shop({ query }) {
         const fd = new FormData(form), qs = new URLSearchParams();
         for (const k of ["cat", "q"]) if (fd.get(k)) qs.set(k, fd.get(k));
         const d = fd.getAll("disc"); if (d.length) qs.set("disc", d.join(","));
-        if (Number(fd.get("max")) < 320) qs.set("max", fd.get("max"));
+        if (Number(fd.get("max")) < 600) qs.set("max", fd.get("max"));
         if (fd.get("instock")) qs.set("instock", "1");
         const s = $("#sort", root).value; if (s !== "featured") qs.set("sort", s);
         go("#/shop" + (qs.toString() ? "?" + qs : ""));

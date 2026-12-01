@@ -46,15 +46,15 @@ const art = {
 };
 
 const pick = {
-  "ROPE-60": art.rope(C.orange, C.cream), "ROPE-DRY": art.rope(C.blue, C.cream), "STATIC-10": art.static(), "WEB-TUBE": art.webbing(),
-  AUTOBLOCK: art.autoblock(), "TUBE-BELAY": art.tube(), "CARAB-HMS": art.hms(), "CARAB-WIRE": art.wire(),
-  "QUICKDRAW-6": art.draw(6), "QUICKDRAW-12": art.draw(12), "ALPINE-RACK": art.cam(), "NUT-SET": art.nuts(),
-  "TALON-MID": art.shoe("approach", C.green), "EDGE-LV": art.shoe("lace", C.blue), "PIVOT-SLIP": art.shoe("slipper", C.orange), "CRACK-TRAD": art.shoe("trad", C.navy),
-  "VERTEX-LT": art.harness(C.navy, "M"), "GYM-CINDER": art.harness(C.blue, "S"), "SUMMIT-ALP": art.harness(C.green, "L"), "WALL-HAUL": art.harness(C.orange, "XL"),
-  "HELMET-CX": art.helmet(C.red), "CHALK-BAG": art.chalk(), "BOULDER-PRO": art.pad(), "BELAY-JKT": art.jacket(C.orange),
+  "STR-VELOCITY": art.rope(C.orange, C.cream), "PTZ-VOLTA-92": art.rope(C.blue, C.cream), "STR-HTP-STATIC": art.static(), "BD-NYLON-RUNNER": art.webbing(),
+  "PTZ-GRIGRI": art.autoblock(), "BD-ATC-GUIDE": art.tube(), "BD-PEARLOCK-HMS": art.hms(), "DMM-PHANTOM": art.wire(),
+  "BD-POSITRON-6": art.draw(6), "DMM-ALPHA-12": art.draw(12), "BD-C4-SET": art.cam(), "DMM-WALLNUT-SET": art.nuts(),
+  "LS-TX4-MID": art.shoe("approach", C.green), "SCP-ORIGIN": art.shoe("lace", C.blue), "EVL-SHAMAN": art.shoe("slipper", C.orange), "LS-TC-PRO": art.shoe("trad", C.navy),
+  "BD-MOMENTUM": art.harness(C.navy, "M"), "MAM-OPHIR": art.harness(C.blue, "S"), "PTZ-ALTITUDE": art.harness(C.green, "L"), "MET-SAFETECH": art.harness(C.orange, "XL"),
+  "PTZ-BOREO": art.helmet(C.red), "BD-MOJO": art.chalk(), "MAD-TRIPLE-PAD": art.pad(), "PAT-NANOPUFF": art.jacket(C.orange),
 };
 // harness art should not carry a size letter on the product page; strip the label text
-for (const k of ["VERTEX-LT", "GYM-CINDER", "SUMMIT-ALP", "WALL-HAUL"]) pick[k] = pick[k].replace(/<text[^>]*>[^<]*<\/text>/, "");
+for (const k of ["BD-MOMENTUM", "MAM-OPHIR", "PTZ-ALTITUDE", "MET-SAFETECH"]) pick[k] = pick[k].replace(/<text[^>]*>[^<]*<\/text>/, "");
 
 const topo = (id) => `<defs><pattern id="${id}" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M0 40 Q20 10 40 40 T80 40 M0 70 Q20 40 40 70 T80 70 M0 10 Q20 -20 40 10 T80 10" fill="none" stroke="#1f2f55" stroke-opacity=".09" stroke-width="2"/></pattern></defs>`;
 mkdirSync(join(root, "assets/products"), { recursive: true });

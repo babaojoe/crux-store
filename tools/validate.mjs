@@ -89,8 +89,8 @@ for (const [id, [cid, status]] of Object.entries(required)) {
   check(byId[id], `existing order ${id} is missing`);
   if (byId[id]) { check(byId[id].customerId === cid, `${id}: wrong customer`); check(byId[id].status === status, `${id}: status changed from ${status}`); }
 }
-check(byId["CRUX-47102"]?.total === 144.49, "CRUX-47102 total must stay 144.49");
-check(byId["CRUX-46777"]?.total === 310, "CRUX-46777 total must stay 310");
+check(byId["CRUX-47102"]?.total === 179.9, "CRUX-47102 total must stay 179.9");
+check(byId["CRUX-46777"]?.total === 519.95, "CRUX-46777 total must stay 519.95");
 check(byId["CRUX-45990"]?.refundStatus === "refunded", "CRUX-45990 must stay already refunded");
 check(byId["CRUX-48044"]?.exception === "Delayed by severe weather", "CRUX-48044 exception text changed");
 
@@ -102,9 +102,9 @@ for (const [cid, n] of Object.entries(want)) {
 }
 
 // Demo stock design from the plan
-check(products["VERTEX-LT"].variants.find((v) => v.label === "M").stock === 0, "Vertex LT medium must be out of stock");
-check(products["ALPINE-RACK"].variants.every((v) => v.stock === 0), "Alpine Rack must be fully out of stock");
-check(products["BOULDER-PRO"].variants[0].stock === 2, "Boulder Pro must have stock 2");
+check(products["BD-MOMENTUM"].variants.find((v) => v.label === "M").stock === 0, "Momentum harness medium must be out of stock");
+check(products["BD-C4-SET"].variants.every((v) => v.stock === 0), "C4 cam set must be fully out of stock");
+check(products["MAD-TRIPLE-PAD"].variants[0].stock === 2, "Mad Rock crash pad must have stock 2");
 
 if (errors.length) {
   console.error(`FAILED (${errors.length}):\n- ` + errors.join("\n- "));
