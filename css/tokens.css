@@ -1,47 +1,60 @@
-/* Crux Outdoor Co. brand tokens.
-   Derived from the Beta mascot illustration: red beanie, orange climbing rope,
-   cream Nordic sweater with navy pattern, alpine sky blue and conifer green. */
+/* Crux Outdoor Co. brand tokens: the "Trailhead" direction.
+   Forest green, white and soft moss, with one muted rope-orange accent
+   carried over from Beta's beanie. Product photos sit on light neutral tiles. */
 :root {
   /* core palette */
-  --crux-beanie-red: #d63a2b;     /* sale badges, alerts, mascot red */
-  --crux-rope-orange: #e5672b;    /* primary accent and calls to action */
-  --crux-wool-cream: #f6eddc;     /* warm page background */
-  --crux-wool-white: #fffaf0;     /* cards on cream */
-  --crux-knit-navy: #1f2f55;      /* headings, header, footer */
-  --crux-sky-blue: #2f8fd6;       /* links, info, voice call accents */
-  --crux-pine-green: #3d7a4a;     /* in stock, success */
-  --crux-granite: #2b3440;        /* body text */
-  --crux-ink: #1a1f27;            /* mascot outline color, borders on illustrations */
+  --crux-pine: #1f4a37;           /* primary: buttons, header accents, member strip */
+  --crux-pine-dark: #173a2b;      /* hover */
+  --crux-moss: #e6ebe4;           /* soft section background */
+  --crux-tile: #f4f4f1;           /* product photo tiles */
+  --crux-ink: #16231d;            /* headings and body text */
+  --crux-white: #ffffff;
+  --crux-rope: #c4552b;           /* accent: sale, alerts, small highlights */
+  --crux-sale: #b3261e;
+  --crux-water: #2d5b8a;          /* links and info */
+  --crux-success: #2f7a4d;
+  --crux-warning: #9a6a00;
 
-  /* neutrals */
-  --crux-gray-100: #efe8d8;
-  --crux-gray-300: #d4c9b2;
-  --crux-gray-500: #8a8272;
-  --crux-gray-700: #4b4a44;
+  /* neutrals, tinted toward the green */
+  --crux-gray-100: #eef1ed;
+  --crux-gray-300: #d9ddd6;
+  --crux-gray-500: #7d8a82;
+  --crux-gray-700: #55625b;
+
+  /* legacy names still used by a few rules and inline styles */
+  --crux-wool-white: var(--crux-white);
+  --crux-wool-cream: var(--crux-moss);
+  --crux-knit-navy: var(--crux-pine);
+  --crux-beanie-red: var(--crux-sale);
+  --crux-rope-orange: var(--crux-rope);
+  --crux-sky-blue: var(--crux-water);
+  --crux-pine-green: var(--crux-success);
+  --crux-granite: var(--crux-ink);
 
   /* semantic */
-  --color-bg: var(--crux-wool-cream);
-  --color-surface: var(--crux-wool-white);
-  --color-text: var(--crux-granite);
-  --color-heading: var(--crux-knit-navy);
-  --color-accent: var(--crux-rope-orange);
-  --color-accent-hover: #c9531d;
-  --color-link: var(--crux-sky-blue);
-  --color-success: var(--crux-pine-green);
-  --color-warning: #c98a12;
-  --color-danger: var(--crux-beanie-red);
+  --color-bg: var(--crux-white);
+  --color-surface: var(--crux-white);
+  --color-text: #26332c;
+  --color-heading: var(--crux-ink);
+  --color-accent: var(--crux-pine);
+  --color-accent-hover: var(--crux-pine-dark);
+  --color-link: var(--crux-water);
+  --color-success: var(--crux-success);
+  --color-warning: var(--crux-warning);
+  --color-danger: var(--crux-sale);
   --color-border: var(--crux-gray-300);
 
   /* type */
-  --font-display: "Bree Serif", "Rockwell", Georgia, serif;
-  --font-body: "Nunito Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Hanken Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
 
   /* shape */
-  --radius-s: 6px;
-  --radius-m: 12px;
-  --radius-l: 20px;
-  --shadow-card: 0 2px 0 var(--crux-ink), 0 8px 18px rgba(31, 47, 85, 0.12);
-  --outline-ink: 2px solid var(--crux-ink);
+  --radius-s: 3px;
+  --radius-m: 4px;
+  --radius-l: 8px;
+  --shadow-card: none;
+  --shadow-pop: 0 6px 18px rgba(22, 35, 29, 0.14);
+  --outline-ink: 1px solid var(--crux-gray-300);
 
   /* layout */
   --content-max: 1200px;

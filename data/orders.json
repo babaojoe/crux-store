@@ -105,10 +105,10 @@
       "status": "delivered",
       "lines": [
         {
-          "sku": "DMM-ALPHA-12",
-          "variant": "12 pack",
+          "sku": "DMM-ALPHA-6",
+          "variant": "6 pack",
           "qty": 1,
-          "unitPrice": 179
+          "unitPrice": 89.5
         },
         {
           "sku": "BD-PEARLOCK-HMS",
@@ -117,10 +117,10 @@
           "unitPrice": 19.95
         }
       ],
-      "subtotal": 218.9,
+      "subtotal": 129.4,
       "shipping": 0,
       "tax": 0,
-      "total": 218.9,
+      "total": 129.4,
       "shipTo": {
         "name": "Alex Rivera",
         "line1": "2184 Flatiron Way",
@@ -1304,16 +1304,16 @@
       "status": "return_in_transit",
       "lines": [
         {
-          "sku": "DMM-ALPHA-12",
-          "variant": "12 pack",
+          "sku": "DMM-ALPHA-6",
+          "variant": "6 pack",
           "qty": 1,
-          "unitPrice": 179
+          "unitPrice": 89.5
         }
       ],
-      "subtotal": 179,
+      "subtotal": 89.5,
       "shipping": 0,
       "tax": 0,
-      "total": 179,
+      "total": 89.5,
       "shipTo": {
         "name": "Morgan Chen",
         "line1": "612 Wasatch Blvd",

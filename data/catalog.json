@@ -475,7 +475,7 @@
       ],
       "relatedSkus": [
         "BD-POSITRON-6",
-        "DMM-ALPHA-12",
+        "DMM-ALPHA-6",
         "BD-PEARLOCK-HMS"
       ],
       "image": "assets/products/DMM-PHANTOM.jpg"
@@ -524,22 +524,22 @@
         "positron"
       ],
       "relatedSkus": [
-        "DMM-ALPHA-12",
+        "DMM-ALPHA-6",
         "STR-VELOCITY",
         "PTZ-GRIGRI"
       ],
-      "image": "assets/products/BD-POSITRON-6.svg"
+      "image": "assets/products/BD-POSITRON-6.jpg"
     },
     {
-      "sku": "DMM-ALPHA-12",
-      "name": "DMM Alpha Sport Quickdraw 12 Pack",
+      "sku": "DMM-ALPHA-6",
+      "name": "DMM Alpha Sport Quickdraw 6 Pack",
       "category": "protection",
       "subcategory": "Quickdraws",
       "brandLine": "DMM",
-      "price": 179,
+      "price": 89.5,
       "variants": [
         {
-          "label": "12 pack",
+          "label": "6 pack",
           "stock": 11
         }
       ],
@@ -549,16 +549,16 @@
         "sport"
       ],
       "specs": {
-        "Count": "12 quickdraws",
+        "Count": "6 quickdraws",
         "Sling": "Dyneema dogbone",
         "Use": "Long sport routes and projecting"
       },
-      "shortDescription": "A full dozen light sport quickdraws for long routes and projecting.",
-      "longDescription": "Twelve light, well-balanced sport draws for long routes and projecting days. A better value per draw than a six pack.",
+      "shortDescription": "Six light sport quickdraws for long routes and projecting.",
+      "longDescription": "Six light, well-balanced sport draws with a red-gate bent and straight-gate pairing, made for long routes and projecting days.",
       "features": [
-        "Pack of twelve",
+        "Pack of six",
         "Light and balanced",
-        "Better value per draw"
+        "Bent-gate rope clip"
       ],
       "rating": 4.7,
       "reviewCount": 91,
@@ -567,8 +567,8 @@
         "quickdraws",
         "draws",
         "sport draws",
-        "twelve pack",
-        "dozen",
+        "six pack",
+        "6 pack",
         "dmm",
         "alpha"
       ],
@@ -577,7 +577,7 @@
         "STR-VELOCITY",
         "PTZ-VOLTA-92"
       ],
-      "image": "assets/products/DMM-ALPHA-12.svg"
+      "image": "assets/products/DMM-ALPHA-6.jpg"
     },
     {
       "sku": "BD-C4-SET",

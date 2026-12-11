@@ -17,7 +17,7 @@ const routeFor = (r) => {
 function header() {
   const u = getUser(), n = cartCount();
   $("#site-header").innerHTML = `<div class="wrap hdr">
-    <a class="brand" href="#/"><img src="assets/brand/logo.svg" alt=""><span>Crux Outdoor Co.<small>Climbing gear</small></span></a>
+    <a class="brand" href="#/"><img src="assets/brand/logo.svg" alt=""><span>Crux Outdoor Co.</span></a>
     <button class="icon-btn menu-toggle" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="nav" id="nav" aria-label="Main"><a href="#/shop">Shop all</a><a href="#/shop?cat=ropes-soft-goods">Ropes</a><a href="#/shop?cat=shoes">Shoes</a><a href="#/shop?cat=harnesses">Harnesses</a><a href="#/support">Support</a></nav>
     <form class="search" id="search" role="search"><input type="text" name="q" placeholder="Search gear" aria-label="Search gear"><button type="submit" aria-label="Search">Go</button></form>
@@ -36,7 +36,7 @@ function footer() {
   $("#site-footer").innerHTML = `<div class="wrap"><div class="foot-grid"><div><h4>Crux Outdoor Co.</h4><p class="small">Climbing gear from people who climb. Beta, our voice guide, is on the line from every page.</p></div>
     <div><h4>Shop</h4><ul>${D.catalog.categories.map((c) => `<li><a href="#/shop?cat=${c.id}">${esc(c.name)}</a></li>`).join("")}</ul></div>
     <div><h4>Account</h4><ul><li><a href="#/account">Sign in</a></li><li><a href="#/orders">Order history</a></li><li><a href="#/cart">Cart</a></li></ul></div>
-    <div><h4>Help</h4><ul><li><a href="#/support">Returns and shipping</a></li><li><a href="#/support">Membership and points</a></li><li><a href="#/support">Talk to Beta</a></li></ul></div></div>
+    <div><h4>Help and customer service</h4><ul><li><a href="#/support">Returns and shipping</a></li><li><a href="#/support">Membership and points</a></li><li><a href="#/support" data-beta="footer">Talk to Beta</a></li></ul></div></div>
     <p class="fine">${esc(D.catalog.policies.shipping.footnote)}</p>
     <p class="fine"><b>This is a fictional demo store.</b> Crux Outdoor Co. is not a real retailer, no payments are taken, and calls to Beta may be recorded and transcribed for the demo. Please do not share real personal information.</p></div>`;
 }
@@ -138,14 +138,16 @@ async function boot() {
   document.addEventListener("toast", (e) => toast(e.detail));
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-beta]"); if (!b) return;
-    toast("Beta is on the line. Tap the call button in the corner to start talking.");
-    const hint = $("#hint"); if (hint) { hint.hidden = false; hint.classList.remove("pulse"); void hint.offsetWidth; hint.classList.add("pulse"); }
+    e.preventDefault();
+    document.body.classList.add("beta-open");
+    toast("Beta is ready. Press the call button in the corner to start talking.");
     sendContext(b.dataset.beta);
   });
-  const hint = $("#hint");
-  try { if (sessionStorage.getItem("crux.hint") === "0") hint.hidden = true; } catch { /* ignore */ }
-  $("#hint-close").addEventListener("click", () => { hint.hidden = true; try { sessionStorage.setItem("crux.hint", "0"); } catch { /* ignore */ } });
-  if (window.CruxBeta) window.CruxBeta.onEvent((type) => { if (type === "session") { hint.hidden = true; sendContext(); } if (type === "ended") { lastSent = ""; toast("Call ended. Tap the call button to talk to Beta again."); } });
+  $("#beta-close").addEventListener("click", () => document.body.classList.remove("beta-open"));
+  if (window.CruxBeta) window.CruxBeta.onEvent((type) => {
+    if (type === "session") { document.body.classList.add("beta-open", "beta-live"); sendContext(); }
+    if (type === "ended") { lastSent = ""; document.body.classList.remove("beta-open", "beta-live"); toast("Call ended. Use Talk to Beta whenever you need a hand."); }
+  });
   window.addEventListener("hashchange", render);
   document.addEventListener("route:refresh", render);
   render();

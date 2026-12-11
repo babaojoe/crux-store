@@ -22,7 +22,7 @@ export function productCard(p) {
     <div class="rating" aria-label="Rated ${p.rating} out of 5">${stars(p.rating)} <span>${p.rating} (${p.reviewCount})</span></div>
     <div class="price">${money(p.price)}</div>${stockTag(p)}</div></a>`;
 }
-const betaCard = (text, ctx) => `<div class="card beta-cta"><img src="assets/brand/beta-avatar.png" alt="Beta"><div><p><b>Ask Beta</b>. ${esc(text)}</p><button class="btn small navy" data-beta="${esc(ctx || "")}">Talk to Beta</button></div></div>`;
+const betaCard = (text, ctx) => `<div class="card beta-cta"><img src="assets/brand/beta-avatar.svg" alt="Beta"><div><p><b>Ask Beta</b>. ${esc(text)}</p><button class="btn small navy" data-beta="${esc(ctx || "")}">Talk to Beta</button></div></div>`;
 const seoNotFound = () => ({ title: "Off route", html: `<div class="wrap empty"><h1>Off route</h1><p>That page does not exist.</p><a class="btn" href="#/">Back to base camp</a></div>` });
 
 // ---------- home ----------
@@ -36,17 +36,18 @@ export function home() {
   const asks = ["Is the Momentum harness back in medium?", "How does the dry rope compare?", "Where is my order?", "Do my loyalty points expire?"];
   return {
     title: "Crux Outdoor Co.",
-    html: `<section class="hero"><div class="wrap"><h1>Gear up for the next route</h1><p>Ropes, racks, shoes and harnesses from climbers who use them. Beta is on the line if you want a second opinion.</p>
-      <div class="cta"><a class="btn" href="#/shop">Shop all gear</a><button class="btn secondary" data-beta="home">Talk to Beta</button></div></div></section>
+    html: `<section class="hero"><div class="wrap"><div class="copy"><h1>Gear for the pitch you're about to climb</h1><p>Ropes, racks, shoes and harnesses from Petzl, Black Diamond, La Sportiva and more. Beta is on the line if you want a second opinion.</p>
+      <div class="cta"><a class="btn" href="#/shop">Shop climbing gear</a><button class="btn secondary" data-beta="home">Talk to Beta</button></div></div>
+      <div class="shot"><img src="${art("BD-C4-SET")}" alt="Black Diamond Camalot C4 cam set"></div></div></section>
     <div class="wrap"><div class="trust">
-      <div class="card"><span class="ico">🚚</span><div><b>Free shipping for members*</b><span class="small muted">Basecamp is free to join</span></div></div>
-      <div class="card"><span class="ico">↩️</span><div><b>30-day returns</b><span class="small muted">Unused safety gear, tags on</span></div></div>
-      <div class="card"><span class="ico">🛡️</span><div><b>90-day defect cover</b><span class="small muted">Damaged or defective, no fuss</span></div></div>
-      <div class="card"><span class="ico">🎙️</span><div><b>Beta on the line</b><span class="small muted">Orders, refunds and gear help</span></div></div></div>
+      <div><div><b>Free shipping for members*</b><span class="small muted">Basecamp is free to join</span></div></div>
+      <div><div><b>30-day returns</b><span class="small muted">Unused safety gear, tags on</span></div></div>
+      <div><div><b>90-day defect cover</b><span class="small muted">Damaged or defective, no fuss</span></div></div>
+      <div><div><b>Beta on the line</b><span class="small muted">Orders, refunds and gear help</span></div></div></div>
     <section class="section"><div class="section-head"><h2>Shop by category</h2><a href="#/shop">View everything</a></div><div class="grid cols-3">${tiles}</div></section>
     <section class="section"><div class="section-head"><h2>Crowd favorites</h2></div><div class="grid cols-4">${pop.map(productCard).join("")}</div></section>
     <section class="section"><div class="section-head"><h2>Almost gone, or on its way back</h2><span class="muted small">Some sizes are out. You can still backorder.</span></div><div class="grid cols-4">${watch.map(productCard).join("")}</div></section>
-    <section class="section"><div class="card pad" style="display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center"><img src="assets/brand/beta-avatar.png" alt="Beta" style="width:120px;height:120px;border-radius:50%;border:var(--outline-ink)">
+    <section class="section"><div class="card pad" style="display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;background:var(--crux-moss);border-color:transparent"><img src="assets/brand/beta-avatar.svg" alt="Beta" style="width:120px;height:120px;border-radius:50%">
       <div><h2>Meet Beta, your voice guide</h2><p>Tap the call button in the corner and just talk. Beta checks stock, compares gear, tracks orders and handles returns. Try saying:</p>
       <div class="chips">${asks.map((a) => `<span class="chip">“${esc(a)}”</span>`).join("")}</div></div></div></section>
     <p class="small muted" style="margin-top:28px">${esc(FOOTNOTE())}</p></div>`,
@@ -227,7 +228,7 @@ export function confirmation({ parts }) {
   if (!o) return seoNotFound();
   return {
     title: "Order placed",
-    html: `<div class="wrap" style="max-width:760px"><div class="card pad center" style="margin-top:28px"><img src="assets/brand/beta-avatar.png" alt="" style="width:96px;height:96px;border-radius:50%;border:var(--outline-ink)"><h1>Thanks, your order is in</h1><p>Order <b>${esc(o.id)}</b> is ${esc(STATUS[o.status].toLowerCase())}. ${o.status === "backordered" ? "It ships when the item arrives." : "It should arrive around " + fmtLong(dateIn(o.etaDaysFromNow)) + "."}</p>
+    html: `<div class="wrap" style="max-width:760px"><div class="card pad center" style="margin-top:28px"><img src="assets/brand/beta-avatar.svg" alt="" style="width:96px;height:96px;border-radius:50%"><h1>Thanks, your order is in</h1><p>Order <b>${esc(o.id)}</b> is ${esc(STATUS[o.status].toLowerCase())}. ${o.status === "backordered" ? "It ships when the item arrives." : "It should arrive around " + fmtLong(dateIn(o.etaDaysFromNow)) + "."}</p>
       <div class="notice info" style="text-align:left"><b>Demo note.</b> Orders placed here are saved in your browser only, so Beta cannot look them up yet. Ask Beta about the seeded orders on the demo accounts.</div>
       <p><a class="btn" href="${u ? "#/orders/" + esc(o.id) : "#/shop"}">${u ? "View order" : "Keep shopping"}</a></p></div></div>`,
   };

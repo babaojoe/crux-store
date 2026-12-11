@@ -18,7 +18,7 @@ const specs = [
   // Alex Rivera
   { id: "CRUX-48213", c: "C-1001", placed: 2, status: "shipped", eta: 2, carrier: "UPS", lines: [["STR-VELOCITY", "60 m", 1]] },
   { id: "CRUX-47102", c: "C-1001", placed: 21, status: "delivered", delivered: 17, lines: [["BD-MOMENTUM", "M", 1], ["PTZ-GRIGRI", "Standard", 1]] },
-  { id: "CRUX-46955", c: "C-1001", placed: 40, status: "delivered", delivered: 36, lines: [["DMM-ALPHA-12", "12 pack", 1], ["BD-PEARLOCK-HMS", "Screwgate", 2]] },
+  { id: "CRUX-46955", c: "C-1001", placed: 40, status: "delivered", delivered: 36, lines: [["DMM-ALPHA-6", "6 pack", 1], ["BD-PEARLOCK-HMS", "Screwgate", 2]] },
   { id: "CRUX-45500", c: "C-1001", placed: 70, status: "delivered", delivered: 65, lines: [["LS-TX4-MID", "US 10", 1]] },
   { id: "CRUX-44210", c: "C-1001", placed: 120, status: "delivered", delivered: 115, lines: [["LS-TC-PRO", "US 10", 1], ["BD-MOJO", "Standard", 1]] },
   { id: "CRUX-43120", c: "C-1001", placed: 190, status: "refunded", delivered: 186, refundStatus: "refunded", returnStatus: "received",
@@ -54,7 +54,7 @@ const specs = [
     exception: "Delayed by severe weather", extra: [[2, "Delayed by severe weather"]] },
   { id: "CRUX-47555", c: "C-1004", placed: 15, status: "cancelled", cancelled: 14, lines: [["BD-MOJO", "Standard", 1]] },
   { id: "CRUX-46410", c: "C-1004", placed: 26, status: "return_in_transit", delivered: 22, returnStatus: "in_transit",
-    lines: [["DMM-ALPHA-12", "12 pack", 1]], extra: [[3, "Return started, label sent"], [1, "Return in transit to the warehouse"]] },
+    lines: [["DMM-ALPHA-6", "6 pack", 1]], extra: [[3, "Return started, label sent"], [1, "Return in transit to the warehouse"]] },
 
   // Taylor Brooks (account closed)
   { id: "CRUX-40111", c: "C-1005", placed: 400, status: "delivered", delivered: 395, lines: [["PTZ-BOREO", "S/M", 1]] },
